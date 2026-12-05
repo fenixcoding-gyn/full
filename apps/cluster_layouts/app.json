@@ -1,0 +1,1042 @@
+{
+  "id": "cluster_layouts",
+  "title": "Cluster Layouts",
+  "description": "Your own layout on the whole instrument cluster (round dials, gear, temperatures), drawn by the cluster itself",
+  "version": "0.31.1",
+  "startType": "autostart",
+  "vendor": "custom",
+  "loggingId": "OA9L",
+  "iconGlyph": "gauge",
+  "signals": {
+    "de.bmw.infrastructure.VehicleCondition": {
+      "VehicleCondition": "s"
+    },
+    "de.bmw.infotainment.vehicle.CDS": {
+      "statusEngineSpeed2": "rs",
+      "statusEngineTemperature": "rs",
+      "statusEngineStatus": "rs"
+    },
+    "de.bmw.infotainment.vehicle.CDS2": {
+      "statusLongitudinalAccelerationMassCenter": "rs",
+      "statusLateralAccelerationMassCenter": "rs",
+      "statusYawVelocityVehicle": "rs"
+    },
+    "de.bmw.infotainment.vehicle.Vehicle2": {
+      "statusCarSpeed2": "rs",
+      "statusVehiclePartType": "rs"
+    },
+    "de.bmw.infotainment.drivingexcitement.FES": {
+      "statusSwitchDriveDynamicSport2": "rs",
+      "statusVehicleDynamicEngine": "rs",
+      "statusActualValueTorque2": "rs",
+      "statusFESVehicleDynamicSwitchHMI": "rs",
+      "displaySportPowertrain": "s"
+    },
+    "de.bmw.infrastructure.analytics.BasicDataSet": {
+      "_optional": "gearbox oil temperature",
+      "basicDataSet": "s"
+    },
+    "de.bmw.infrastructure.EnvironmentalInformation": {
+      "ExteriorTemperature": "s",
+      "UnitBN2020": "rs"
+    },
+    "de.bmw.infotainment.misc.MDrive": {
+      "statusMSystem": "rs",
+      "dataDisplayGearbox": "s"
+    },
+    "de.bmw.infrastructure.VehicleInformation": {
+      "statusGearboxDrive": "s",
+      "DataPowerTrain2": "s",
+      "Range": "s"
+    },
+    "com.harman.infotainment.systemfunctions.tasu.tasu.InternalTasu": {
+      "_instances": "SystemFunctionsInternalTasuInst1",
+      "_methods": [
+        "sendTasuRequest"
+      ],
+      "_broadcasts": [
+        "sendTasuResponse"
+      ]
+    },
+    "de.bmw.infotainment.drivingexcitement.Efficiencytainment2": {
+      "_optional": "the battery's temperature (eDrive Live's is used instead)",
+      "statusBatteryTemperature": "rs",
+      "statusPowerRelativHybrid": "rs"
+    },
+    "de.bmw.infotainment.KombiIF": {
+      "_optional": "the car's power distribution figures, and its fuel and electric ranges",
+      "statusDisplayElectricalPowerDistribution": "rs",
+      "statusRangeTankStatus": "rs",
+      "displayRangeElectricVehicle": "rs"
+    },
+    "de.bmw.chassis.SteeringAngle": {
+      "_optional": "the steering angle (the Steering page)",
+      "ActualSteeringAngleDriver": "s"
+    },
+    "de.bmw.dass.AssistedDrivingViewFunctionInput": {
+      "_broadcasts": [
+        "assistedDrivingViewFunctionInputIbVip"
+      ],
+      "_optional": "Modern wide's road: the cruise control's state, set speed and gap"
+    },
+    "de.bmw.dass.pad.communication.AssistedDrivingViewLateralFunctionInput": {
+      "_broadcasts": [
+        "lateralFunctionInputAssistedDrivingView"
+      ],
+      "_optional": "Modern wide's road: the steering assist holding the lane"
+    },
+    "de.bmw.dass.driverassistanceapplications.AssistedDrivingViewLateralCollisionAvoidance": {
+      "_broadcasts": [
+        "assistedDrivingViewLcaInput"
+      ],
+      "_optional": "Modern wide's road: lane departure and lane change warnings"
+    },
+    "de.bmw.dass.pad.communication.ObjectListSuAAR": {
+      "_broadcasts": [
+        "suAARObjectList"
+      ],
+      "_optional": "Modern wide's road: the cars ahead and beside"
+    },
+    "de.bmw.infotainment.vehicle.TPMS": {
+      "statusTyrePressure": "rs",
+      "statusTyreTemperature": "rs",
+      "_optional": "the tyres' pressures and temperatures (GT3)"
+    },
+    "de.bmw.infotainment.vehicle.Vehicle": {
+      "statusNewCurrentUnitsStatusExt": "rs",
+      "_optional": "the car's pressure unit, for the tyre pressures"
+    },
+    "de.bmw.infotainment.resetlogic.ResetLogic": {
+      "_optional": "the consumption now (a candidate for the fast kW)",
+      "currentConsumption": "rs"
+    },
+    "de.bmw.infotainment.displaydataserver.DisplayDataServer": {
+      "_optional": "the cruise control's set speed",
+      "functionalLibraryData": "rs"
+    }
+  },
+  "screens": [
+    {
+      "name": "MAIN",
+      "kind": "canvas",
+      "title": "Cluster Layouts",
+      "buttons": [
+        [
+          "BTN_SHOW",
+          "Show on the cluster"
+        ],
+        [
+          "BTN_SIGNALS",
+          "Signals"
+        ],
+        [
+          "BTN_LOGS",
+          "Logs"
+        ],
+        [
+          "BTN_SETTINGS",
+          "Settings"
+        ]
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "key": "vehicle",
+      "label": "Vehicle",
+      "type": "choice",
+      "default": "auto",
+      "options": [
+        [
+          "auto",
+          "Auto (found from the car)"
+        ],
+        [
+          "phev",
+          "Plug-in hybrid (charge, electric range, battery power)"
+        ],
+        [
+          "ice",
+          "Petrol or diesel (boost, timing, torque, fuel rail)"
+        ]
+      ]
+    },
+    {
+      "key": "tankLitres",
+      "label": "Fuel tank size",
+      "type": "number",
+      "unit": "L",
+      "default": 69,
+      "steps": [
+        40,
+        42,
+        46,
+        50,
+        52,
+        55,
+        57,
+        59,
+        60,
+        63,
+        65,
+        66,
+        68,
+        69,
+        70,
+        74,
+        80,
+        83,
+        85,
+        90
+      ]
+    },
+    {
+      "key": "kwFast",
+      "label": "Battery power (kW)",
+      "type": "choice",
+      "default": "on",
+      "options": [
+        [
+          "on",
+          "Fast: between eDrive Live's readings from the car's speed and acceleration"
+        ],
+        [
+          "off",
+          "eDrive Live's readings only"
+        ]
+      ]
+    },
+    {
+      "key": "show",
+      "label": "Show on the cluster",
+      "type": "choice",
+      "default": "off",
+      "options": [
+        [
+          "on",
+          "On"
+        ],
+        [
+          "off",
+          "Off (stock cluster)"
+        ]
+      ]
+    },
+    {
+      "key": "layout",
+      "label": "Layout",
+      "type": "choice",
+      "default": "analog_sport",
+      "options": [
+        [
+          "analog_sport",
+          "Analog sport"
+        ],
+        [
+          "digital_round",
+          "Digital round"
+        ],
+        [
+          "modern_wide",
+          "Modern wide"
+        ],
+        [
+          "digital_dash",
+          "Digital dash"
+        ],
+        [
+          "freedom",
+          "Freedom"
+        ],
+        [
+          "retro",
+          "Retro"
+        ],
+        [
+          "track",
+          "Track"
+        ],
+        [
+          "pulse",
+          "Pulse"
+        ],
+        [
+          "gt3",
+          "GT3"
+        ],
+        [
+          "m",
+          "M"
+        ],
+        [
+          "sport",
+          "Sport"
+        ],
+        [
+          "classic",
+          "Classic M"
+        ]
+      ]
+    },
+    {
+      "key": "look",
+      "label": "Colours",
+      "type": "choice",
+      "default": "auto",
+      "options": [
+        [
+          "auto",
+          "Follow the drive programme (S / M: sport)"
+        ],
+        [
+          "comfort",
+          "Comfort"
+        ],
+        [
+          "sport",
+          "Sport"
+        ],
+        [
+          "efficient",
+          "Efficient"
+        ]
+      ]
+    },
+    {
+      "key": "background",
+      "label": "Background",
+      "type": "choice",
+      "default": "black",
+      "options": [
+        [
+          "black",
+          "Pure black (hides the cluster's gear box)"
+        ],
+        [
+          "tinted",
+          "Tinted, as designed"
+        ]
+      ]
+    },
+    {
+      "key": "cluster",
+      "label": "Cluster",
+      "type": "choice",
+      "default": "standard",
+      "options": [
+        [
+          "standard",
+          "Standard (X5 and other G models)"
+        ],
+        [
+          "m",
+          "M car: two more boxes in the middle, readings moved round them"
+        ]
+      ]
+    },
+    {
+      "key": "bottomStrip",
+      "label": "Bottom strip",
+      "type": "choice",
+      "default": "stock",
+      "options": [
+        [
+          "stock",
+          "The car's own (ranges, drive mode and gear from the car; the dials centred above it)"
+        ],
+        [
+          "layout",
+          "The layout's (full screen)"
+        ]
+      ]
+    },
+    {
+      "key": "boxClear",
+      "label": "Draw around the gear box (Digital dash)",
+      "type": "choice",
+      "default": "off",
+      "options": [
+        [
+          "off",
+          "Off: background under the box"
+        ],
+        [
+          "on",
+          "On: nothing under the box (shows the cluster's frame)"
+        ]
+      ]
+    },
+    {
+      "key": "boxBezel",
+      "label": "Frame behind the gear box",
+      "type": "choice",
+      "default": "off",
+      "options": [
+        [
+          "off",
+          "Off: the box blends into the black background"
+        ],
+        [
+          "on",
+          "On: a grey frame round the box"
+        ]
+      ]
+    },
+    {
+      "key": "centre",
+      "label": "Centre of the cluster",
+      "type": "choice",
+      "default": "info",
+      "options": [
+        [
+          "info",
+          "Readings (gear, ranges, temperatures)"
+        ],
+        [
+          "map",
+          "Waze (Waze on cluster drawn over the layout, else the stock map)"
+        ],
+        [
+          "stock",
+          "Stock (the stock centre content)"
+        ]
+      ]
+    },
+    {
+      "key": "speedUnit",
+      "label": "Speed unit",
+      "type": "choice",
+      "default": "mph",
+      "options": [
+        [
+          "mph",
+          "mph"
+        ],
+        [
+          "kmh",
+          "km/h"
+        ]
+      ]
+    },
+    {
+      "key": "tempUnit",
+      "label": "Temperature unit",
+      "type": "choice",
+      "default": "f",
+      "options": [
+        [
+          "f",
+          "Fahrenheit"
+        ],
+        [
+          "c",
+          "Celsius"
+        ]
+      ]
+    },
+    {
+      "key": "torqueUnit",
+      "label": "Torque unit",
+      "type": "choice",
+      "default": "nm",
+      "options": [
+        [
+          "nm",
+          "Nm"
+        ],
+        [
+          "kgm",
+          "kgm"
+        ]
+      ]
+    },
+    {
+      "key": "redline",
+      "label": "Red zone from",
+      "type": "number",
+      "unit": "rpm",
+      "default": 7000,
+      "steps": [
+        5000,
+        5500,
+        6000,
+        6500,
+        7000,
+        7500,
+        8000
+      ]
+    },
+    {
+      "key": "rpmMax",
+      "label": "Rev scale up to",
+      "type": "number",
+      "unit": "rpm",
+      "default": 8000,
+      "steps": [
+        6000,
+        7000,
+        8000,
+        9000
+      ]
+    },
+    {
+      "key": "sweep",
+      "label": "Needle sweep when it comes up",
+      "type": "choice",
+      "default": "on",
+      "options": [
+        [
+          "on",
+          "On"
+        ],
+        [
+          "off",
+          "Off"
+        ]
+      ]
+    },
+    {
+      "key": "demo",
+      "label": "Demo data",
+      "type": "choice",
+      "default": "off",
+      "options": [
+        [
+          "on",
+          "Always"
+        ],
+        [
+          "off",
+          "Never"
+        ]
+      ]
+    },
+    {
+      "key": "timeZone",
+      "label": "Time zone (the clock)",
+      "type": "choice",
+      "default": "eastern",
+      "options": [
+        [
+          "eastern",
+          "US Eastern"
+        ],
+        [
+          "central",
+          "US Central"
+        ],
+        [
+          "mountain",
+          "US Mountain"
+        ],
+        [
+          "arizona",
+          "Arizona (no DST)"
+        ],
+        [
+          "pacific",
+          "US Pacific"
+        ],
+        [
+          "alaska",
+          "Alaska"
+        ],
+        [
+          "hawaii",
+          "Hawaii"
+        ],
+        [
+          "atlantic",
+          "Atlantic"
+        ],
+        [
+          "utc",
+          "UTC"
+        ],
+        [
+          "uk",
+          "UK / Ireland / Portugal"
+        ],
+        [
+          "cet",
+          "Central Europe"
+        ],
+        [
+          "eet",
+          "Eastern Europe"
+        ],
+        [
+          "utc+9",
+          "Korea / Japan (UTC+9)"
+        ]
+      ]
+    },
+    {
+      "key": "clock",
+      "label": "Clock",
+      "type": "choice",
+      "default": "12",
+      "options": [
+        [
+          "12",
+          "12-hour"
+        ],
+        [
+          "24",
+          "24-hour"
+        ]
+      ]
+    },
+    {
+      "key": "eFull",
+      "label": "Electric range when full (until the car's own is found)",
+      "type": "number",
+      "unit": "mi",
+      "default": 31,
+      "steps": [
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        31,
+        32,
+        34,
+        36,
+        38,
+        40,
+        45,
+        50
+      ]
+    }
+  ],
+  "config": {
+    "scaling": {
+      "rpm": {
+        "factor": 0.25,
+        "offset": 0,
+        "invalid": 65535
+      },
+      "speed": {
+        "factor": 0.015625,
+        "offset": 0,
+        "invalid": 65535
+      },
+      "accel": {
+        "factor": 0.002,
+        "offset": -65,
+        "invalid": 65535
+      },
+      "ambient": {
+        "factor": 0.5,
+        "offset": -40,
+        "invalid": 255
+      },
+      "engineTemp": {
+        "factor": 1,
+        "offset": -48,
+        "invalid": 255
+      },
+      "gearboxTemp": {
+        "factor": 1,
+        "offset": -48,
+        "invalid": 255,
+        "note": "a value that never changes is shown as no data (some cars don't fill this field); raw values go to the log ('raw gearbox oil')"
+      },
+      "boost": {
+        "factor": 0.01,
+        "offset": 0,
+        "invalid": 255,
+        "note": "sport display boost; raw values go to the log ('raw FES boost')"
+      },
+      "torque": {
+        "factor": 0.5,
+        "offset": -1023.5,
+        "invalid": 65535,
+        "invalidFrom": 4095,
+        "note": "12 bit, 0.5 Nm per bit, 0 Nm at raw 2047 (negative = engine braking), 4095 = no value. With factor 1 a running engine read as ~2047 Nm."
+      },
+      "tyreTemp": {
+        "factor": 1,
+        "offset": -40,
+        "invalid": 65535,
+        "note": "degrees + 40, in the car's temperature unit (deg F on a car set to Fahrenheit: main.js converts it): a G05 PHEV sent raw 53-57 on a ~10 deg C day (2.8.0 log), not deci-Kelvin. Values outside -40..150 deg C are shown as no data; the raw values go to the log ('raw tyre temperature')"
+      },
+      "tyrePress": {
+        "factor": 0.1,
+        "offset": 0,
+        "invalidFrom": 65532,
+        "note": "0.1 per bit in the car's pressure unit (bar / kPa / psi, from Vehicle.statusNewCurrentUnitsStatusExt; main.js converts it to bar). BMW x_call: raw * 0.1, valid up to 530; a car in bar sent raw 22-25 = 2.2-2.5 bar, a car in psi about 410 = 41 psi. Read as 0.1 kPa before, every tyre came out at 0.02 bar and was hidden."
+      },
+      "sportPct": {
+        "factor": 1,
+        "offset": 0,
+        "invalid": 255,
+        "note": "sport display power / torque in % of the car maximum; calibrate if the raw value is not 0-100"
+      },
+      "batteryTemp": {
+        "factor": 1,
+        "offset": -50,
+        "invalid": 255,
+        "comment": "Efficiencytainment2.statusBatteryTemperature (X5 45e: raw 76 with the cells at ~26 C)"
+      },
+      "yaw": {
+        "factor": 0.005,
+        "offset": -163.84,
+        "invalid": 65535,
+        "note": "deg/s; the factor and offset of the car's CAN yaw-rate signal, not yet confirmed on this field: the raw values show on Cluster Layouts' Signals page and go to the log ('raw statusYawVelocityVehicle')"
+      },
+      "steer": {
+        "factor": 0.04395,
+        "offset": 0,
+        "signed16": true,
+        "invalid": 32767,
+        "note": "degrees at the wheel, negative to the right as BMW counts; the CAN steering-angle factor, signed 16 bit, not yet confirmed on this field: raw values on the Signals page and in the log"
+      }
+    },
+    "dme": {
+      "comment": "Intake / fuel values from the engine unit (DME, ecu 18 = 0x12) with UDS 0x22. F4xx = the standard OBD PIDs (F40F = PID 0x0F); a candidate with \"obd\" instead of \"did\" asks for the same PID with OBD service 01 (some engine units refuse the F4xx identifiers with NRC 31). Candidates are tried in order; the first plausible one wins. value = raw * factor + offset (bar / deg C). If a tile says 'not available from this DME', add your engine's BMW-specific DID here. boost: tried in order when the sport display sends no boost (setting 'Boost from'); absolute pressure in kPa, the outside air pressure (baro) is subtracted. boostTarget / boostActual: boost pressure setpoint and actual (absolute kPa, baro subtracted), BMW DIDs first, then OBD PID 0x70; the tile only shows when the target answers. loadTarget / loadActual: requested and actual relative air charge in %. timing: OBD PID 0x0E, degrees before top dead centre. misfire: OBD service 06 monitor results (MID A2 = cylinder 1, A3 = cylinder 2 ...), tid 0C = misfires this driving cycle (0B = average of the last 10 cycles); engine units that only speak UDS are asked 0x22 F6A2... egs: gearbox temperature from the gearbox unit (EGS); give each candidate its \"ecu\".",
+      "ecu": 18,
+      "iat": [
+        {
+          "did": "F40F",
+          "bytes": 1,
+          "at": 0,
+          "factor": 1,
+          "offset": -40,
+          "min": -40,
+          "max": 150
+        },
+        {
+          "did": "F477",
+          "bytes": 1,
+          "at": 1,
+          "factor": 1,
+          "offset": -40,
+          "min": -40,
+          "max": 150,
+          "note": "charge air cooler temperature, bank 1 sensor 1"
+        },
+        {
+          "obd": "0F",
+          "bytes": 1,
+          "at": 0,
+          "factor": 1,
+          "offset": -40,
+          "min": -40,
+          "max": 150,
+          "note": "the same PID with OBD service 01, for engine units that refuse F40F with NRC 31"
+        }
+      ],
+      "hpfp": [
+        {
+          "did": "F423",
+          "bytes": 2,
+          "at": 0,
+          "factor": 0.1,
+          "offset": 0,
+          "min": 0,
+          "max": 500,
+          "note": "fuel rail gauge pressure (direct injection), 10 kPa per bit"
+        },
+        {
+          "did": "F459",
+          "bytes": 2,
+          "at": 0,
+          "factor": 0.1,
+          "offset": -1,
+          "min": 0,
+          "max": 500,
+          "note": "fuel rail absolute pressure, 10 kPa per bit"
+        },
+        {
+          "obd": "23",
+          "bytes": 2,
+          "at": 0,
+          "factor": 0.1,
+          "offset": 0,
+          "min": 0,
+          "max": 500,
+          "note": "OBD service 01 PID 0x23 (same as F423)"
+        }
+      ],
+      "lpfp": [
+        {
+          "did": "F40A",
+          "bytes": 1,
+          "at": 0,
+          "factor": 0.03,
+          "offset": 0,
+          "min": 0.5,
+          "max": 8,
+          "note": "fuel pressure (gauge), 3 kPa per bit"
+        },
+        {
+          "did": "F422",
+          "bytes": 2,
+          "at": 0,
+          "factor": 0.00079,
+          "offset": 0,
+          "min": 0.5,
+          "max": 15,
+          "note": "fuel rail pressure relative to manifold, 0.079 kPa per bit"
+        },
+        {
+          "obd": "0A",
+          "bytes": 1,
+          "at": 0,
+          "factor": 0.03,
+          "offset": 0,
+          "min": 0.5,
+          "max": 8,
+          "note": "OBD service 01 PID 0x0A (same as F40A)"
+        },
+        {
+          "obd": "22",
+          "bytes": 2,
+          "at": 0,
+          "factor": 0.00079,
+          "offset": 0,
+          "min": 0.5,
+          "max": 15,
+          "note": "OBD service 01 PID 0x22 (same as F422)"
+        }
+      ],
+      "oil": [
+        {
+          "obd": "5C",
+          "bytes": 1,
+          "at": 0,
+          "factor": 1,
+          "offset": -40,
+          "min": -40,
+          "max": 170,
+          "note": "engine oil temperature, OBD service 01 PID 0x5C - only read while the car's own signal (CDS) sends none"
+        },
+        {
+          "did": "F45C",
+          "bytes": 1,
+          "at": 0,
+          "factor": 1,
+          "offset": -40,
+          "min": -40,
+          "max": 170
+        }
+      ],
+      "boost": [
+        {
+          "did": "F470",
+          "bytes": 2,
+          "at": 3,
+          "factor": 0.03125,
+          "offset": 0,
+          "min": 20,
+          "max": 600,
+          "note": "OBD PID 0x70 boost pressure control: actual boost pressure sensor A (absolute), 1/32 kPa"
+        },
+        {
+          "did": "F487",
+          "bytes": 2,
+          "at": 1,
+          "factor": 0.03125,
+          "offset": 0,
+          "min": 20,
+          "max": 600,
+          "note": "OBD PID 0x87 intake manifold absolute pressure sensor A, 1/32 kPa"
+        },
+        {
+          "did": "F40B",
+          "bytes": 1,
+          "at": 0,
+          "factor": 1,
+          "offset": 0,
+          "min": 20,
+          "max": 255,
+          "note": "OBD PID 0x0B intake manifold absolute pressure, kPa (max 255 = 1.5 bar boost)"
+        },
+        {
+          "obd": "0B",
+          "bytes": 1,
+          "at": 0,
+          "factor": 1,
+          "offset": 0,
+          "min": 20,
+          "max": 255,
+          "note": "OBD service 01 PID 0x0B (same as F40B)"
+        }
+      ],
+      "baro": [
+        {
+          "did": "F433",
+          "bytes": 1,
+          "at": 0,
+          "factor": 1,
+          "offset": 0,
+          "min": 50,
+          "max": 115,
+          "note": "OBD PID 0x33 barometric pressure, kPa (101.3 when not available)"
+        },
+        {
+          "obd": "33",
+          "bytes": 1,
+          "at": 0,
+          "factor": 1,
+          "offset": 0,
+          "min": 50,
+          "max": 115,
+          "note": "OBD service 01 PID 0x33 (same as F433)"
+        }
+      ],
+      "boostTarget": [
+        {
+          "did": "4AB0",
+          "bytes": 2,
+          "at": 0,
+          "factor": 0.00390625,
+          "offset": 0,
+          "min": 20,
+          "max": 400,
+          "note": "BMW boost pressure setpoint (absolute), hPa = raw * 10 / 256"
+        },
+        {
+          "did": "F470",
+          "bytes": 2,
+          "at": 1,
+          "factor": 0.03125,
+          "offset": 0,
+          "min": 20,
+          "max": 600,
+          "note": "OBD PID 0x70: commanded boost pressure A (absolute), 1/32 kPa"
+        },
+        {
+          "obd": "70",
+          "bytes": 2,
+          "at": 1,
+          "factor": 0.03125,
+          "offset": 0,
+          "min": 20,
+          "max": 600,
+          "note": "OBD service 01 PID 0x70 (same as F470)"
+        }
+      ],
+      "boostActual": [
+        {
+          "did": "580B",
+          "bytes": 2,
+          "at": 0,
+          "factor": 0.00390625,
+          "offset": 0,
+          "min": 20,
+          "max": 400,
+          "note": "BMW boost pressure actual (absolute), hPa = raw * 10 / 256"
+        },
+        {
+          "did": "F470",
+          "bytes": 2,
+          "at": 3,
+          "factor": 0.03125,
+          "offset": 0,
+          "min": 20,
+          "max": 600,
+          "note": "OBD PID 0x70: boost pressure sensor A (absolute), 1/32 kPa"
+        },
+        {
+          "obd": "70",
+          "bytes": 2,
+          "at": 3,
+          "factor": 0.03125,
+          "offset": 0,
+          "min": 20,
+          "max": 600,
+          "note": "OBD service 01 PID 0x70 (same as F470)"
+        }
+      ],
+      "loadTarget": [
+        {
+          "did": "480C",
+          "bytes": 2,
+          "at": 0,
+          "factor": 0.0234375,
+          "offset": 0,
+          "min": 0,
+          "max": 250,
+          "note": "BMW requested relative air charge, % = raw * 0.75 / 32"
+        }
+      ],
+      "loadActual": [
+        {
+          "did": "5813",
+          "bytes": 1,
+          "at": 0,
+          "factor": 0.75,
+          "offset": 0,
+          "min": 0,
+          "max": 191.25,
+          "note": "BMW actual relative air charge, % = raw * 0.75"
+        }
+      ],
+      "timing": [
+        {
+          "obd": "0E",
+          "bytes": 1,
+          "at": 0,
+          "factor": 0.5,
+          "offset": -64,
+          "min": -64,
+          "max": 63.5,
+          "note": "OBD service 01 PID 0x0E timing advance, degrees before TDC (cylinder 1)"
+        },
+        {
+          "did": "F40E",
+          "bytes": 1,
+          "at": 0,
+          "factor": 0.5,
+          "offset": -64,
+          "min": -64,
+          "max": 63.5,
+          "note": "the same PID over UDS 0x22"
+        }
+      ],
+      "misfire": {
+        "tid": "0C",
+        "note": "set to {} to switch off; \"ecu\" to ask another unit"
+      },
+      "egs": [
+        {
+          "ecu": 24,
+          "did": "6000",
+          "bytes": 1,
+          "at": 0,
+          "factor": 1,
+          "offset": -40,
+          "min": -40,
+          "max": 160,
+          "note": "ZF 8HP (GSZFBCE) _GETRIEBEOELTEMPERATUR, deg C + 40 (idrive7-apps PR #29, read on a G22)"
+        },
+        {
+          "ecu": 24,
+          "did": "DA12",
+          "bytes": 1,
+          "at": 0,
+          "factor": 1,
+          "offset": -48,
+          "min": -40,
+          "max": 160,
+          "note": "gearbox unit (EGS, 0x18) transmission oil temperature, deg C + 48 (from a forum report, not confirmed on a car: only shown once it changes; the replies go to the log, \"raw EGS\")"
+        }
+      ]
+    },
+    "comment": "scaling and dme as M Vitals (cauliflowermossgrape/idrive7-apps apps/car_vitals) reads them",
+    "dap": {
+      "posScale": 0.01,
+      "note": "Modern wide's road (dap.js): metres a unit of an object's x and y in ObjectListSuAAR (not yet seen on a car: check 'dap raw objects' in the log against a car followed at a known distance)"
+    }
+  },
+  "requires": {
+    "idrive7-renderd": "2.1.7",
+    "mgu-inputgate": "1.0.0",
+    "cluster-render": "0.8.0"
+  },
+  "shared": true
+}
