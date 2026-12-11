@@ -2,4 +2,4 @@
 
 # WFull
 
-Remover W no painel e Renderizador de P
+Remover W P e R P
