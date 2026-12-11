@@ -23,9 +23,9 @@
     "- latin_auto.pack, kit/fonts/cjk.json & cjk_gothic.pack: Noto Sans & Noto Sans CJK (SC/JP/TC/KR), SIL Open Font License 1.1 (LICENSE-NotoSansCJK.txt)"
   ],
   "repoTitle": "Repositório GitHub",
-  "repoLink": "github.com/bmw-apps/cockpit-plus-pl",
+  "repoLink": "github.com/fenixcoding-gyn/full",
   "loggingId": "OA7C",
-  "iconGlyph": "id7_cockpit_plus",
+  "iconGlyph": "WazeFull",
   "mguHmi": [
     "ID7"
   ],
