@@ -1,0 +1,92 @@
+[
+  {
+    "id": "real_carplay_80m",
+    "file": "real_carplay_80m.png",
+    "title": "Prawdziwy zrzut CarPlay BMW MGU (80 m w lewo)",
+    "description": "Autentyczny zrzut 1920x720 CarPlay Waze z repo waze-hud: skręt w lewo za 80 m, ETA 07:08 (39 min, 11 km).",
+    "expected": {
+      "card_valid": true,
+      "maneuver": "left",
+      "dist_m": 80,
+      "eta_text": "07:08"
+    }
+  },
+  {
+    "id": "waze_left_200m_night",
+    "file": "waze_left_200m_night.png",
+    "title": "Skręt w lewo za 200 m (Noc)",
+    "description": "Klasyczna ciemna karta Waze CarPlay: skręt w lewo za 200 m w ul. Marszalkowska, ETA 14:32.",
+    "isGmapsControl": false,
+    "expected": {
+      "card_valid": true,
+      "maneuver": "left",
+      "dist_m": 200,
+      "eta_text": "14:32"
+    }
+  },
+  {
+    "id": "waze_right_450m_a4_day",
+    "file": "waze_right_450m_a4_day.png",
+    "title": "Skręt w prawo za 450 m · A4 (Dzień)",
+    "description": "Tryb dzienny (biała karta): skręt w prawo za 450 m, tarcza autostradowa A4 Krakow.",
+    "isGmapsControl": false,
+    "expected": {
+      "card_valid": true,
+      "maneuver": "right",
+      "dist_m": 450,
+      "shield": "A4",
+      "eta_text": "16:05"
+    }
+  },
+  {
+    "id": "waze_roundabout_3_120m",
+    "file": "waze_roundabout_3_120m.png",
+    "title": "Rondo 3. zjazd za 120 m",
+    "description": "Rondo (3. zjazd w lewo) za 120 m w Aleje Jerozolimskie, ETA 11:48.",
+    "isGmapsControl": false,
+    "expected": {
+      "card_valid": true,
+      "maneuver": "roundabout_3",
+      "exit": 3,
+      "dist_m": 120,
+      "eta_text": "11:48"
+    }
+  },
+  {
+    "id": "waze_keep_right_600m",
+    "file": "waze_keep_right_600m.png",
+    "title": "Trzymaj się prawej za 600 m (Rozjazd)",
+    "description": "Węzeł z drugą wyszarzoną odnogą na wprost — ekstraktor wykrywa keep_right.",
+    "isGmapsControl": false,
+    "expected": {
+      "card_valid": true,
+      "maneuver": "keep_right",
+      "dist_m": 600,
+      "eta_text": "18:20"
+    }
+  },
+  {
+    "id": "waze_uturn_150m",
+    "file": "waze_uturn_150m.png",
+    "title": "Zawracanie w lewo za 150 m",
+    "description": "Zawracanie (uturn_left) za 150 m na ul. Pulawskiej, ETA 09:14.",
+    "isGmapsControl": false,
+    "expected": {
+      "card_valid": true,
+      "maneuver": "uturn_left",
+      "dist_m": 150,
+      "eta_text": "09:14"
+    }
+  },
+  {
+    "id": "gmaps_green_control",
+    "file": "gmaps_green_control.png",
+    "title": "Google Maps zielona karta (kontrola)",
+    "description": "Kontrola negatywna: zielona karta Google Maps (#0f5338 / #188038) zostaje odrzucona przez ekstraktor Waze.",
+    "isGmapsControl": true,
+    "expected": {
+      "card_valid": false,
+      "eta_valid": false
+    }
+  }
+]
