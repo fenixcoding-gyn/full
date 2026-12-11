@@ -26,8 +26,9 @@ function asciiOnly(str) {
 // The setting controls cluster/HUD graphics only. The app menus remain Polish.
 // Polish is the default when the setting is absent or contains a legacy value.
 function requestedUiLanguage(value) {
-    const language = String(value || '').toLowerCase();
-    return language === 'en' ? 'en' : 'pl';
+    const language = String(value || '').trim().toLowerCase();
+    if (language === 'pl' || language.startsWith('pl-')) return 'pl';
+    return 'en';
 }
 
 function yieldReasonName(value) {
