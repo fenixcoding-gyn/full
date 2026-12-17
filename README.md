@@ -1,0 +1,5 @@
+<img src="apps/id7_cockpit_plus/icon.png" width="76" align="right" alt="Cockpit+">
+
+# WFull
+
+1.2

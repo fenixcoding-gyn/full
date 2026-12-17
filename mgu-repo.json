@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "components": [
+    {
+      "id": "cockpit-fullview",
+      "kind": "tool",
+      "title": "WazeFull",
+      "description": "Mantém forks legados do waze-on-cluster 2.x em modo FullView puro, sem sobreposição de pods C++, de forma limpa e reversível",
+      "version": "1.1.0",
+      "mguHmi": ["ID7"],
+      "path": "tools/cockpit-fullview"
+    },
+    {
+      "id": "id7_cockpit_plus",
+      "kind": "app",
+      "title": "WazeFull",
+      "description": "WazeFull para BMW iDrive 7 (KOMBI4 + HUD): FullView SDF calibrado na moldura do KOMBI4 com halo 340/7 e suavização de borda personalizada, Mapa Central Pequeno simétrico (0x203), modo Original Puro 0x100+0x200, alternância suave de cards no BC, card de conversão 5AU elevado e cápsula ETA, além de navegação em destaque no HUD",
+      "version": "0.9.29",
+      "mguHmi": ["ID7"],
+      "requires": {
+        "cluster-render": "2.9.11",
+        "waze-on-cluster": "2.9.8",
+        "cockpit-fullview": "1.1.0"
+      },
+      "icon": "apps/id7_cockpit_plus/icon.png",
+      "build": {
+        "python": "vendor/cauliflowermossgrape-idrive7-apps/kit/tools/build.py",
+        "args": ["--app-root", ".", "--language", "en", "--omit-sdk", "id7_cockpit_plus"],
+        "output": "dist/id7_cockpit_plus"
+      }
+    }
+  ]
+}
